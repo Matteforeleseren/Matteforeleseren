@@ -82,7 +82,9 @@
     padding: 20px 24px 32px;
     display: flex;
     flex-direction: column;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
+    min-height: 0;
   }
 
   /* ---------- Hero (kompakt) ---------- */
@@ -200,14 +202,20 @@
   }
   .kort:hover .pil { gap: 8px; }
 
+  /* Kort som spenner over to kolonner (fyller nederste rad) */
+  .kort.bred { grid-column: span 2; }
+
   /* Fargekoder */
   .kort.ent3r      { --kort-farge: #1F4E79; }
   .kort.mfi        { --kort-farge: #006400; }
   .kort.mfr        { --kort-farge: #8B0000; }
   .kort.mfl        { --kort-farge: #4B0082; }
-  .kort.mfs        { --kort-farge: #00796B; }
+  .kort.mfh        { --kort-farge: #00796B; }
   .kort.handout10  { --kort-farge: #B8860B; }
   .kort.handoutvgs { --kort-farge: #008080; }
+  .kort.mfb        { --kort-farge: #6D28D9; }
+  .kort.atr        { --kort-farge: #334155; }
+  .kort.stempluss  { --kort-farge: #C2410C; }
 
   /* ---------- Footer ---------- */
   footer {
@@ -228,10 +236,12 @@
   /* ---------- Responsive ---------- */
   @media (max-width: 1000px) {
     .kort-grid { grid-template-columns: repeat(3, 1fr); }
+    .kort.bred { grid-column: auto; }
   }
 
   @media (max-width: 760px) {
     html, body { overflow: auto; }
+    .main { overflow: visible; }
     .kort-grid { grid-template-columns: repeat(2, 1fr); }
     .hero h1 { font-size: 1.35rem; }
     .hero p { font-size: 0.85rem; }
@@ -317,6 +327,29 @@
           <div class="ikon">📄</div>
           <h3>Handout – VGS</h3>
           <p>Prosjektmateriell og oppgaver for videregående skole.</p>
+          <span class="pil">Gå til →</span>
+        </a>
+
+        <!-- Nytt kort – havner på høyre side i andre rad -->
+        <a href="https://matteforeleseren.github.io/Matteforeleseren/Matteassistenten/MFB/index.html" class="kort mfb">
+          <div class="ikon">🧬</div>
+          <h3>Mathematics for Bioinformatics</h3>
+          <p>Matematikk, statistikk og modeller for bioinformatikk.</p>
+          <span class="pil">Gå til →</span>
+        </a>
+
+        <!-- Nye kort – raden under, spenner over to kolonner hver -->
+        <a href="https://matteforeleseren.github.io/Matteforeleseren/Matteassistenten/ATR/index.html" class="kort atr bred">
+          <div class="ikon">⚙️</div>
+          <h3>ATR – Algoritmisk</h3>
+          <p>Algoritmisk tenkning og problemløysing – egne notater og oppgaver.</p>
+          <span class="pil">Gå til →</span>
+        </a>
+
+        <a href="https://matteforeleseren.github.io/Matteforeleseren/Matteassistenten/STEMpluss/index.html" class="kort stempluss bred">
+          <div class="ikon">🔬</div>
+          <h3>STEMpluss</h3>
+          <p>Ressurser som binder sammen realfag, teknologi og matematikk.</p>
           <span class="pil">Gå til →</span>
         </a>
 
