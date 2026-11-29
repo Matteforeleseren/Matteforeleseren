@@ -1,1 +1,445 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Algoritmisk tenkningsbasert realfagsdidaktikk (ATR)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
 
+  :root {
+    --lysegrønn: #6BBF59;
+    --mørkegrønn: #1E5F2E;
+    --tekst: #1a1a1a;
+    --muted: #6b7280;
+    --bg: #fafaf7;
+    --border: #e8e8e3;
+
+    /* Hovedfarger */
+    --f-at:        #1f6fd6;   /* blå – Algoritmisk tenkning */
+    --f-atr:       #1a9e5c;   /* grønn – ATR-rapporten */
+    --f-knekke:    #d97b00;   /* gull – Knekke koden selv */
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--tekst);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    padding: 32px 20px 64px;
+  }
+
+  .container { max-width: 900px; margin: 0 auto; }
+
+  .tilbake {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 32px;
+    color: var(--mørkegrønn);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: gap 0.2s;
+  }
+  .tilbake:hover { gap: 10px; }
+
+  .hero { margin-bottom: 40px; }
+
+  .hero .eyebrow {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mørkegrønn);
+    background: #e8f5e4;
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: Georgia, serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+    color: #0f172a;
+  }
+
+  .hero p {
+    font-size: 1.05rem;
+    color: #4b5563;
+    max-width: 700px;
+    margin-bottom: 12px;
+  }
+
+  /* Oversikt */
+  .oversikt {
+    padding: 24px 28px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 40px;
+  }
+
+  .oversikt-tittel {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  .oversikt-liste {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 28px;
+    list-style: none;
+  }
+
+  .oversikt-liste a {
+    font-family: Georgia, serif;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px dotted currentColor;
+    padding-bottom: 2px;
+    transition: opacity 0.2s;
+  }
+  .oversikt-liste a:hover { opacity: 0.7; }
+
+  /* Seksjoner */
+  section { margin-bottom: 48px; }
+
+  .seksjon-header {
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .seksjon-header h2 {
+    font-family: Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: #0f172a;
+    margin-bottom: 4px;
+  }
+
+  .seksjon-header p {
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+
+  /* Store lenkekort / knapper */
+  .knapp-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+
+  .knapp-kort {
+    display: block;
+    padding: 20px 22px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    text-decoration: none;
+    color: var(--tekst);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+  }
+  .knapp-kort:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.07);
+    border-color: #d8e6d3;
+  }
+
+  .knapp-kort .kort-tittel {
+    font-family: Georgia, serif;
+    font-size: 1.08rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .knapp-kort .kort-beskrivelse {
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+
+  .knapp-kort .pil {
+    display: inline-block;
+    margin-top: 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--mørkegrønn);
+  }
+
+  /* Faser */
+  .faser { list-style: none; display: grid; gap: 12px; }
+
+  .fase {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 16px 18px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+  }
+
+  .fase-nummer {
+    flex: 0 0 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #e8f5e4;
+    color: var(--mørkegrønn);
+    font-weight: 700;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .fase-tittel {
+    font-family: Georgia, serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 2px;
+  }
+
+  .fase-tekst { font-size: 0.92rem; color: var(--muted); }
+
+  /* Elementer i algoritmisk tenkning */
+  .element-grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 12px;
+  }
+
+  .element {
+    padding: 14px 16px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--lysegrønn);
+    border-radius: 12px;
+  }
+
+  .element strong {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 1rem;
+    color: #0f172a;
+    margin-bottom: 2px;
+  }
+
+  .element span {
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+
+  /* Fargeklasser */
+  .f-at      { color: var(--f-at); }
+  .f-atr     { color: var(--f-atr); }
+  .f-knekke  { color: var(--f-knekke); }
+
+  /* Info-boks */
+  .info-boks {
+    padding: 20px 24px;
+    background: #f0f9ec;
+    border-left: 4px solid var(--lysegrønn);
+    border-radius: 10px;
+    margin-bottom: 40px;
+    font-size: 0.95rem;
+    color: #2c4a2c;
+  }
+  .info-boks strong { color: var(--mørkegrønn); }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 24px;
+    text-align: center;
+  }
+  footer p { color: var(--muted); font-size: 0.85rem; }
+  footer a {
+    color: var(--mørkegrønn);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 720px) {
+    .hero h1 { font-size: 1.7rem; }
+    .oversikt-liste { gap: 8px 18px; }
+    .oversikt-liste a { font-size: 0.92rem; }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+
+    <a href="../" class="tilbake">← Tilbake til Matteassistenten</a>
+
+    <div class="hero">
+      <span class="eyebrow">Realfag · Didaktikk · Algoritmisk tenkning</span>
+      <h1>Algoritmisk tenkningsbasert realfagsdidaktikk (ATR)</h1>
+      <p>
+        ATR er en trefasetts undervisningsmodell – <em>oppgavepresentasjon</em>,
+        <em>smågruppearbeid</em> og <em>plenum</em> – som kombinerer studentaktive og
+        undersøkelsesbaserte læringsformer med elementene i algoritmisk tenkning:
+        logikk, dekomponering, mønstergjenkjenning, abstraksjon, algoritmer og evaluering.
+      </p>
+      <p>
+        Målet er en effektiv, repeterbar og replikerbar formidlingsmetode. Tekstoppgaver i
+        realfag er krevende fordi de både krever forståelse av oppgavens innhold og evnen til
+        å anvende matematiske metoder på informasjonen som presenteres. ATR trener elevene i
+        systematisk tenkning, gjenkjenning av problemstruktur og trinnvis problemløsning.
+      </p>
+    </div>
+
+    <!-- Oversikt -->
+    <nav class="oversikt" aria-label="Oversikt">
+      <div class="oversikt-tittel">Oversikt</div>
+      <ul class="oversikt-liste">
+        <li><a href="AT/index.html" class="f-at">Algoritmisk tenkning</a></li>
+        <li><a href="pdf/ATR.pdf" target="_blank" rel="noopener" class="f-atr">ATR-rapporten</a></li>
+        <li><a href="pdf/Knekkekodenselv.pdf" target="_blank" rel="noopener" class="f-knekke">Knekke koden selv</a></li>
+      </ul>
+    </nav>
+
+    <div class="info-boks">
+      <strong>Tips:</strong> PDF-ene åpnes i en ny fane. Siden om algoritmisk tenkning
+      ligger i undermappen <code>AT/</code> og åpnes i samme fane.
+    </div>
+
+    <!-- Hovedlenker -->
+    <section>
+      <div class="seksjon-header">
+        <h2>📎 Ressurser</h2>
+        <p>Alt du trenger for å sette deg inn i ATR-modellen.</p>
+      </div>
+
+      <div class="knapp-grid">
+        <a href="AT/index.html" class="knapp-kort">
+          <div class="kort-tittel f-at">🧩 Algoritmisk tenkning</div>
+          <div class="kort-beskrivelse">
+            De seks elementene i algoritmisk tenkning – logikk, algoritmer,
+            dekomponering, mønstergjenkjenning, abstraksjon og evaluering.
+          </div>
+          <span class="pil">Åpne siden →</span>
+        </a>
+
+        <a href="pdf/ATR.pdf" target="_blank" rel="noopener" class="knapp-kort">
+          <div class="kort-tittel f-atr">📄 ATR-rapporten</div>
+          <div class="kort-beskrivelse">
+            Den utvidede artikkelen om algoritmisk tenkningsbasert realfagdidaktikk –
+            teoretisk forankring, eksempler og diskusjon.
+          </div>
+          <span class="pil">Åpne PDF →</span>
+        </a>
+
+        <a href="pdf/Knekkekodenselv.pdf" target="_blank" rel="noopener" class="knapp-kort">
+          <div class="kort-tittel f-knekke">🔓 Knekke koden selv</div>
+          <div class="kort-beskrivelse">
+            Arbeidsheftet der elevene selv går gjennom de fem stegene i «knekke-koden»
+            – med stillas som gradvis trekkes tilbake.
+          </div>
+          <span class="pil">Åpne PDF →</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Modellens tre faser -->
+    <section>
+      <div class="seksjon-header">
+        <h2>🔄 Modellens tre faser</h2>
+        <p>Undervisningssekvensen analyseres som tre didaktiske situasjoner.</p>
+      </div>
+
+      <ul class="faser">
+        <li class="fase">
+          <div class="fase-nummer">1</div>
+          <div>
+            <div class="fase-tittel">Oppgavepresentasjon</div>
+            <div class="fase-tekst">
+              Læreren introduserer en oppgave der strukturen ennå ikke er åpenbar.
+              Elevene møter problemet før den kanoniske metoden er forklart.
+            </div>
+          </div>
+        </li>
+        <li class="fase">
+          <div class="fase-nummer">2</div>
+          <div>
+            <div class="fase-tittel">Smågruppearbeid</div>
+            <div class="fase-tekst">
+              Elevene bryter problemet ned i mindre deler, leter etter mønstre og prøver ut
+              egne løsningsstrategier sammen – en form for produktiv fiasko.
+            </div>
+          </div>
+        </li>
+        <li class="fase">
+          <div class="fase-nummer">3</div>
+          <div>
+            <div class="fase-tittel">Plenum</div>
+            <div class="fase-tekst">
+              Løsningene sammenlignes og konsolideres. Her løftes mønstrene fram,
+              og de fem stegene i «knekke-koden» gjøres eksplisitte.
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Seks elementer -->
+    <section>
+      <div class="seksjon-header">
+        <h2>⚙️ Seks elementer i algoritmisk tenkning</h2>
+        <p>Elementene gjøres til eksplisitte og undervisbare trinn i sekvensen.</p>
+      </div>
+
+      <ul class="element-grid">
+        <li class="element">
+          <strong>Logikk</strong>
+          <span>Analysere og forutse (stille hypoteser).</span>
+        </li>
+        <li class="element">
+          <strong>Algoritmer</strong>
+          <span>Lage steg-for-steg-beskrivelser og regler.</span>
+        </li>
+        <li class="element">
+          <strong>Dekomponering</strong>
+          <span>Bryte problemet opp i mindre, håndterbare deler.</span>
+        </li>
+        <li class="element">
+          <strong>Mønstergjenkjenning</strong>
+          <span>Gjenkjenne og utnytte likheter mellom problemer.</span>
+        </li>
+        <li class="element">
+          <strong>Abstraksjon</strong>
+          <span>Fjerne unødvendige detaljer og beholde det relevante.</span>
+        </li>
+        <li class="element">
+          <strong>Evaluering</strong>
+          <span>Vurdere resultatet og selve prosessen.</span>
+        </li>
+      </ul>
+    </section>
+
+    <footer>
+      <p>© Matteforeleseren · <a href="https://github.com/Matteforeleseren/Matteforeleseren">GitHub</a></p>
+    </footer>
+
+  </div>
+</body>
+</html>
