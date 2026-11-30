@@ -1,10 +1,311 @@
+<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Søknad om opprykk til dosent – HVL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --ink: #1a1f2b;
+    --muted: #5a6472;
+    --line: #e8e8e4;
+    --accent: #0b5d5b;
+    --accent-soft: #e6f0ef;
+    --accent-hover: #084a48;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color .15s; }
+  a:hover { border-bottom-color: var(--accent); }
+
+  /* --- Layout --- */
+  .layout {
+    display: flex;
+    min-height: 100vh;
+  }
+
+  /* --- Venstremeny --- */
+  aside.sidebar {
+    width: 250px;
+    flex-shrink: 0;
+    border-right: 1px solid var(--line);
+    padding: 28px 18px;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+  }
+  .sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 24px;
+    color: var(--ink);
+  }
+  .sidebar-brand .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+  .sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .sidebar-nav a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--muted);
+    border: 1px solid transparent;
+    transition: all .15s;
+    text-decoration: none;
+  }
+  .sidebar-nav a:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: transparent;
+  }
+  .sidebar-nav a .arrow {
+    font-size: 0.85rem;
+    color: var(--accent);
+    opacity: 0.7;
+    flex-shrink: 0;
+  }
+  .sidebar-nav .nav-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #a0a0a0;
+    padding: 14px 12px 4px;
+  }
+
+  /* --- Hovedinnhold --- */
+  main.content {
+    flex: 1;
+    max-width: 720px;
+    padding: 36px 48px 56px;
+    margin: 0 auto;
+  }
+
+  /* --- Typografi --- */
+  h1 {
+    font-size: clamp(1.6rem, 4vw, 2rem);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin: 0 0 10px;
+  }
+  h2 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin: 28px 0 8px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+  h2:first-of-type { border-top: none; padding-top: 0; margin-top: 20px; }
+  p {
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin: 0 0 10px;
+    max-width: 68ch;
+  }
+  p em { color: var(--ink); font-style: italic; }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+
+  /* --- Knapper --- */
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0 0;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-weight: 500;
+    font-size: 0.84rem;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    cursor: pointer;
+    transition: all .15s;
+    text-decoration: none;
+  }
+  .btn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .btn-primary:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+    color: #fff;
+  }
+
+  /* --- Enkle dokumentlenker --- */
+  .doc-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--ink);
+    transition: color .15s;
+  }
+  .doc-link:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+  .doc-link .meta {
+    font-size: 0.78rem;
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .doc-link .arrow {
+    font-size: 0.95rem;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* --- Grønn Vedlegg-lenke (stylet som PDF-lenkene) --- */
+  .doc-link.vedlegg-link {
+    color: var(--accent);
+  }
+  .doc-link.vedlegg-link:hover {
+    color: var(--accent-hover);
+    border-bottom-color: var(--accent);
+  }
+
+  /* --- Kompakte tekstlister --- */
+  ol.compact-list {
+    list-style: none;
+    counter-reset: item;
+    padding-left: 0;
+    margin: 8px 0 0;
+    font-size: 0.9rem;
+  }
+  ol.compact-list li {
+    position: relative;
+    padding-left: 26px;
+    margin-bottom: 5px;
+    counter-increment: item;
+    color: var(--ink);
+  }
+  ol.compact-list li::before {
+    content: counter(item) ".";
+    position: absolute;
+    left: 0;
+    font-weight: 600;
+    color: var(--accent);
+    font-size: 0.85rem;
+  }
+
+  /* --- Merknadsboks --- */
+  .note {
+    background: var(--accent-soft);
+    border-left: 2px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    margin: 12px 0 0;
+    font-size: 0.86rem;
+    color: var(--ink);
+  }
+  .note strong { color: var(--accent); }
+
+  /* --- Footer --- */
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 18px 0 0;
+    margin-top: 32px;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  /* --- Mobil --- */
+  @media (max-width: 760px) {
+    .layout { flex-direction: column; }
+    aside.sidebar {
+      width: 100%;
+      height: auto;
+      position: static;
+      border-right: none;
+      border-bottom: 1px solid var(--line);
+      padding: 16px 20px;
+    }
+    .sidebar-nav { flex-direction: row; flex-wrap: wrap; gap: 4px; }
+    .sidebar-nav a { padding: 6px 10px; font-size: 0.82rem; }
+    .sidebar-nav a .arrow { display: none; }
+    .sidebar-nav .nav-label { display: none; }
+    main.content { padding: 24px 20px 48px; }
+    h2 { margin-top: 24px; padding-top: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- Venstremeny – peker direkte til dokumentene -->
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <span class="dot"></span>
+      Søknad om opprykk
+    </div>
+    <nav class="sidebar-nav">
       <span class="nav-label">Dokumenter</span>
-      <a href="pdf/PedagogiskMappe-AmirHashemi.pdf" target="_blank" rel="noopener">
-        <span>Pedagogisk mappe</span>
-        <span class="arrow">↗</span>
-      </a>
       <a href="pdf/Profileringsdokument-AmirHashemi.pdf" target="_blank" rel="noopener">
         <span>Profileringsdokument</span>
+        <span class="arrow">↗</span>
+      </a>
+      <a href="pdf/PedagogiskMappe-AmirHashemi.pdf" target="_blank" rel="noopener">
+        <span>Pedagogisk mappe</span>
         <span class="arrow">↗</span>
       </a>
       <a href="https://matteforeleseren.github.io/Matteforeleseren/OmMatteforeleseren/Vedlegg/" target="_blank" rel="noopener">
@@ -15,3 +316,143 @@
         <span>Vedleggshefte</span>
         <span class="arrow">↗</span>
       </a>
+      <span class="nav-label">Digitalt</span>
+      <a href="https://matteforeleseren.github.io/Matteforeleseren/OpprykkSoknad" target="_blank" rel="noopener">
+        <span>Samlet søknad</span>
+        <span class="arrow">↗</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Hovedinnhold -->
+  <main class="content">
+
+    <span class="eyebrow">Høgskulen på Vestlandet</span>
+    <h1>Søknad om opprykk til dosent</h1>
+    <p>
+      Jeg søker med dette om opprykk til dosent ved Høgskulen på Vestlandet (HVL),
+      i samsvar med § 3-5 og § 3-8 i
+      <a href="https://lovdata.no/dokument/SFO/forskrift/2006-02-09-129" target="_blank" rel="noopener">Forskrift om ansettelse og opprykk i undervisnings- og forskerstillinger</a>.
+      Søknaden gjelder opprykk fra min nåværende stilling som førstelektor innenfor
+      fagområdet jeg er ansatt i. § 3-5 regulerer vilkårene for opprykk, mens § 3-8
+      stiller krav om utdanningsfaglig kompetanse, som dokumenteres gjennom den
+      pedagogiske mappen.
+    </p>
+
+    <div class="btn-row">
+      <a class="btn btn-primary" href="pdf/Profileringsdokument-AmirHashemi.pdf" target="_blank" rel="noopener">
+        Åpne profileringsdokument
+      </a>
+      <a class="btn" href="pdf/PedagogiskMappe-AmirHashemi.pdf" target="_blank" rel="noopener">
+        Åpne pedagogisk mappe
+      </a>
+      <a class="btn" href="https://matteforeleseren.github.io/Matteforeleseren/OmMatteforeleseren/Vedlegg/" target="_blank" rel="noopener">
+        Vedleggsoversikt
+      </a>
+      <a class="btn" href="https://home.hvl.no/ansatte/ahas/Soeknad/Vedlegg/Vedleggshefte-PedMappe-AmirHashemi.pdf" target="_blank" rel="noopener">
+        Vedleggshefte
+      </a>
+    </div>
+
+    <!-- Seksjon 1 -->
+    <h2 id="profileringsdokument">Profileringsdokument</h2>
+    <p>
+      Vedlagt følger profileringsdokument og pedagogisk mappe. Profileringsdokumentet
+      dokumenterer min <em>faglige utvikling</em> gjennom mer enn tre tiår innen høyere
+      utdanning og forskning, og er strukturert etter HVLs fire kriterier for opprykk
+      til dosent:
+    </p>
+
+    <a class="doc-link" href="pdf/Profileringsdokument-AmirHashemi.pdf" target="_blank" rel="noopener">
+      <span>Profileringsdokument (PDF) <span class="meta">— faglig utvikling</span></span>
+      <span class="arrow">↗</span>
+    </a>
+
+    <ol class="compact-list">
+      <li>Profesjons- og/eller undervisningsrettet FoU-arbeid med høy kvalitet og relevans.</li>
+      <li>Progresjon i det faglige arbeidet.</li>
+      <li>Ledelse, samarbeid og utvikling av komplekse utdanningsfelt over tid.</li>
+      <li>Høy kvalitet og relevans som viser fortrolighet med fagfeltet.</li>
+    </ol>
+
+    <!-- Seksjon 2 -->
+    <h2 id="pedagogisk-mappe">Pedagogisk mappe</h2>
+    <p>
+      Den pedagogiske mappen dokumenterer min <em>utdanningsfaglige kompetanse</em>
+      etter § 3-8 gjennom undervisning, veiledning, pedagogisk utviklingsarbeid og
+      bidrag til utdanningskvalitet. Mappen er organisert i tre deler:
+    </p>
+
+    <a class="doc-link" href="pdf/PedagogiskMappe-AmirHashemi.pdf" target="_blank" rel="noopener">
+      <span>Pedagogisk mappe (PDF) <span class="meta">— utdanningsfaglig kompetanse</span></span>
+      <span class="arrow">↗</span>
+    </a>
+
+    <ol class="compact-list">
+      <li><strong>Del 1 – Sammenbindende fremstilling,</strong> som drøfter min pedagogiske utvikling og kompetanse i lys av HVLs <strong>Område I, II og III</strong>.</li>
+      <li><strong>Del 2 – Pedagogisk CV,</strong> som gir en samlet oversikt over relevant utdanning, erfaring og pedagogisk virksomhet.</li>
+      <li><strong>Del 3 – Vedlegg,</strong> som inneholder dokumentasjonen som underbygger fremstillingen og CV-en.</li>
+    </ol>
+
+    <p>
+      Helt til slutt i mappen følger også en tabell med inntil 15 utvalgte
+      vitenskapelige og faglige arbeider med særlig relevans for den
+      utdanningsfaglige kompetansen.
+    </p>
+
+    <!-- Seksjon 3 -->
+    <h2 id="vedleggshefte">Vedlegg og vedleggshefte</h2>
+    <p>
+      Vedleggene er i tillegg samlet i et eget dokumentasjonshefte.
+      Profileringsdokumentet og den pedagogiske mappen har komplementære funksjoner
+      og gir samlet et bilde av hvordan min faglige kompetanse, utdanningsfaglige
+      praksis og utviklingsarbeid har virket sammen og utviklet seg over tid.
+    </p>
+
+    <a class="doc-link vedlegg-link" href="https://matteforeleseren.github.io/Matteforeleseren/OmMatteforeleseren/Vedlegg/" target="_blank" rel="noopener">
+      <span>Vedleggsoversikt <span class="meta">— alle vedlegg (V1–V11)</span></span>
+      <span class="arrow">↗</span>
+    </a>
+    <a class="doc-link vedlegg-link" href="https://home.hvl.no/ansatte/ahas/Soeknad/Vedlegg/Vedleggshefte-PedMappe-AmirHashemi.pdf" target="_blank" rel="noopener">
+      <span>Vedleggshefte (PDF) <span class="meta">— samlet dokumentasjon</span></span>
+      <span class="arrow">↗</span>
+    </a>
+
+    <div class="note">
+      <strong>Merknad om Vedleggsheftet:</strong> For at Vedleggsheftet ikke skal bli
+      for stort, er det bare lagt inn noen få sider av <em>Precalculus</em>,
+      læremappen til <em>SYKB141</em> og kursheftet til <em>MGUMAT402</em>.
+      For å se hele disse dokumentene, se vedlegg
+      <a href="https://matteforeleseren.github.io/Matteforeleseren/OmMatteforeleseren/Vedlegg/pdf/V3.pdf" target="_blank" rel="noopener"><strong>V3</strong></a>,
+      <a href="https://matteforeleseren.github.io/Matteforeleseren/OmMatteforeleseren/Vedlegg/pdf/V10.pdf" target="_blank" rel="noopener"><strong>V10</strong></a>
+      og
+      <a href="https://matteforeleseren.github.io/Matteforeleseren/OmMatteforeleseren/Vedlegg/pdf/V1.pdf" target="_blank" rel="noopener"><strong>V11</strong></a>
+      i vedleggsoversikten.
+    </div>
+
+    <!-- Seksjon 4 -->
+    <h2 id="digitalt">Digital tilgjengelighet</h2>
+    <p>
+      Både hele søknaden og dokumentasjonen er tilgjengelig digitalt på følgende
+      nettsider:
+    </p>
+
+    <a class="doc-link" href="https://matteforeleseren.github.io/Matteforeleseren/OpprykkSoknad" target="_blank" rel="noopener">
+      <span>Samlet søknad og profileringsdokument <span class="meta">— OpprykkSoknad</span></span>
+      <span class="arrow">↗</span>
+    </a>
+    <a class="doc-link" href="https://matteforeleseren.github.io/Matteforeleseren/OmMatteforeleseren/Vedlegg/" target="_blank" rel="noopener">
+      <span>Vedleggsoversikt og dokumentasjon <span class="meta">— Vedlegg</span></span>
+      <span class="arrow">↗</span>
+    </a>
+
+    <footer>
+      Søknad om opprykk til dosent · Høgskulen på Vestlandet
+    </footer>
+
+  </main>
+
+</div>
+
+</body>
+</html>
