@@ -5,14 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Bioinformatics · Course Index</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      /* Biology‑inspired palette */
       --bio‑teal: #1a7a6e;
       --bio‑leaf: #2e7d32;
       --bio‑moss: #4c8c4a;
@@ -22,10 +17,10 @@
       --bio‑ink: #1e2b2b;
       --bio‑muted: #4f625c;
 
-      --f‑syllabus: #1a7a6e;    /* teal — syllabus */
-      --f‑math: #2e7d32;        /* green — mathematics */
-      --f‑summary: #0b6e7f;     /* deep blue — summary */
-      --f‑relative: #5e7c4a;    /* moss — relative links */
+      --f‑syllabus: #1a7a6e;
+      --f‑math: #2e7d32;
+      --f‑summary: #0b6e7f;
+      --f‑relative: #5e7c4a;
 
       --radius: 10px;
       --shadow‑soft: 0 2px 8px rgba(0, 30, 20, 0.05);
@@ -41,13 +36,9 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* ===== Layout: slim sidebar + content ===== */
-    .layout {
-      display: flex;
-      min-height: 100vh;
-    }
+    .layout { display: flex; min-height: 100vh; }
 
-    /* --- Slim venstremeny --- */
+    /* --- Slim venstremeny med knapper --- */
     aside.sidebar {
       width: 200px;
       flex-shrink: 0;
@@ -68,7 +59,6 @@
       font-size: 0.82rem;
       margin-bottom: 18px;
       color: var(--bio‑ink);
-      letter-spacing: 0.01em;
     }
     .sidebar‑brand .dot {
       width: 8px; height: 8px; border-radius: 50%;
@@ -76,11 +66,8 @@
       flex-shrink: 0;
     }
 
-    .sidebar‑nav {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
+    .sidebar‑nav { display: flex; flex-direction: column; gap: 3px; }
+
     .sidebar‑nav .nav‑label {
       font-size: 0.65rem;
       font-weight: 600;
@@ -89,6 +76,7 @@
       color: #9aa8a2;
       padding: 12px 8px 4px;
     }
+
     .sidebar‑nav a {
       display: flex;
       align-items: center;
@@ -102,120 +90,51 @@
       text-decoration: none;
       transition: background .15s, color .15s;
     }
-    .sidebar‑nav a:hover {
-      background: #e1f0e9;
-      color: var(--bio‑teal);
+    .sidebar‑nav a:hover { background: #e1f0e9; color: var(--bio‑teal); }
+    .sidebar‑nav a .arrow { font-size: 0.8rem; color: var(--bio‑teal); opacity: 0.6; flex-shrink: 0; }
+
+    /* fargeprikk i sidebar‑lenkene */
+    .sidebar‑nav a .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      flex-shrink: 0; margin-right: 4px;
     }
-    .sidebar‑nav a .arrow {
-      font-size: 0.8rem;
-      color: var(--bio‑teal);
-      opacity: 0.6;
-      flex-shrink: 0;
-    }
+    .sidebar‑nav a .label-wrap { display: flex; align-items: center; gap: 6px; }
+    .sidebar‑nav a.f‑syllabus  .dot { background: var(--f‑syllabus); }
+    .sidebar‑nav a.f‑math      .dot { background: var(--f‑math); }
+    .sidebar‑nav a.f‑summary   .dot { background: var(--f‑summary); }
+    .sidebar‑nav a.f‑relative  .dot { background: var(--f‑relative); }
 
     /* --- Hovedinnhold --- */
-    main.content {
-      flex: 1;
-      max-width: 720px;
-      padding: 32px 40px 56px;
-      margin: 0 auto;
-    }
+    main.content { flex: 1; max-width: 720px; padding: 32px 40px 56px; margin: 0 auto; }
 
     .back‑link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      margin-bottom: 1.5rem;
-      color: var(--bio‑teal);
-      text-decoration: none;
-      font-weight: 500;
-      font-size: 0.85rem;
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      margin-bottom: 1.5rem; color: var(--bio‑teal);
+      text-decoration: none; font-weight: 500; font-size: 0.85rem;
       transition: gap 0.2s ease;
     }
     .back‑link:hover { gap: 0.6rem; color: var(--bio‑leaf); }
 
-    /* --- Hero --- */
     .hero { margin-bottom: 1.75rem; }
 
     .hero‑badge {
       display: inline-block;
-      font-size: 0.65rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--bio‑teal);
-      background: #e1f0e9;
-      padding: 0.3rem 0.9rem;
-      border-radius: 999px;
+      font-size: 0.65rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--bio‑teal); background: #e1f0e9;
+      padding: 0.3rem 0.9rem; border-radius: 999px;
       margin-bottom: 1rem;
     }
 
     .hero h1 {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.9rem;
-      font-weight: 700;
-      line-height: 1.2;
-      letter-spacing: -0.02em;
-      color: #0a2f2a;
-      margin-bottom: 0.6rem;
+      font-size: 1.9rem; font-weight: 700;
+      line-height: 1.2; letter-spacing: -0.02em;
+      color: #0a2f2a; margin-bottom: 0.6rem;
     }
 
-    .hero p {
-      font-size: 0.98rem;
-      color: #2d4a44;
-      max-width: 680px;
-    }
+    .hero p { font-size: 0.98rem; color: #2d4a44; max-width: 680px; }
 
-    /* --- Kompakt knapperad (som vedlegg 3) --- */
-    .btn‑row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 18px 0 28px;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-weight: 500;
-      font-size: 0.82rem;
-      border: 1px solid var(--bio‑stone);
-      background: #ffffff;
-      color: var(--bio‑ink);
-      text-decoration: none;
-      transition: all .15s;
-    }
-    .btn:hover {
-      border-color: var(--bio‑teal);
-      color: var(--bio‑teal);
-      background: #e6f0ef;
-    }
-
-    /* fargekodet prikk i hver knapp */
-    .btn .dot {
-      width: 8px; height: 8px; border-radius: 50%;
-      flex-shrink: 0;
-    }
-    .btn‑syllabus .dot  { background: var(--f‑syllabus); }
-    .btn‑math .dot      { background: var(--f‑math); }
-    .btn‑summary .dot   { background: var(--f‑summary); }
-    .btn‑relative .dot  { background: var(--f‑relative); }
-
-    .btn‑primary {
-      background: var(--bio‑teal);
-      color: #fff;
-      border-color: var(--bio‑teal);
-    }
-    .btn‑primary:hover {
-      background: #135f56;
-      border-color: #135f56;
-      color: #fff;
-    }
-    .btn‑primary .dot { background: #fff; }
-
-    /* --- Description card --- */
     .desc‑card {
       background: #ffffff;
       border: 1px solid var(--bio‑stone);
@@ -228,53 +147,8 @@
     }
     .desc‑card strong { color: var(--bio‑teal); font-weight: 600; }
     .desc‑card em { font-style: italic; color: #1e4d45; }
-    .desc‑card .highlight {
-      background: #f0f8f4;
-      padding: 0.1rem 0.25rem;
-      border-radius: 4px;
-      font-weight: 500;
-    }
     .desc‑card p + p { margin-top: 0.8rem; }
 
-    /* --- Seksjonslenker (doc-link) --- */
-    h2 {
-      font-family: Georgia, serif;
-      font-size: 1.05rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-      margin: 26px 0 6px;
-      padding-top: 18px;
-      border-top: 1px solid var(--bio‑stone);
-      color: #0f172a;
-    }
-    h2:first‑of‑type { border-top: none; padding-top: 0; margin-top: 20px; }
-
-    .doc‑link {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 7px 0;
-      border-bottom: 1px solid #eef2ee;
-      font-size: 0.88rem;
-      font-weight: 500;
-      color: var(--bio‑ink);
-      text-decoration: none;
-      transition: color .15s;
-    }
-    .doc‑link:hover { color: var(--bio‑teal); border-bottom-color: var(--bio‑teal); }
-    .doc‑link .meta {
-      font-size: 0.76rem;
-      font-weight: 400;
-      color: var(--bio‑muted);
-    }
-    .doc‑link .arrow {
-      font-size: 0.9rem;
-      color: var(--bio‑teal);
-      flex-shrink: 0;
-    }
-
-    /* --- Tip box --- */
     .tip‑box {
       background: #f0f8f4;
       border-left: 3px solid var(--bio‑leaf);
@@ -288,24 +162,17 @@
 
     footer {
       border-top: 1px solid var(--bio‑stone);
-      padding-top: 1.4rem;
-      margin-top: 1.75rem;
-      text-align: center;
-      color: var(--bio‑muted);
-      font-size: 0.78rem;
+      padding-top: 1.4rem; margin-top: 1.75rem;
+      text-align: center; color: var(--bio‑muted); font-size: 0.78rem;
     }
     footer a { color: var(--bio‑teal); text-decoration: none; font-weight: 500; }
     footer a:hover { text-decoration: underline; }
 
-    /* --- Mobil --- */
     @media (max-width: 760px) {
       .layout { flex-direction: column; }
       aside.sidebar {
-        width: 100%;
-        height: auto;
-        position: static;
-        border-right: none;
-        border-bottom: 1px solid var(--bio‑stone);
+        width: 100%; height: auto; position: static;
+        border-right: none; border-bottom: 1px solid var(--bio‑stone);
         padding: 14px 18px;
       }
       .sidebar‑nav { flex-direction: row; flex-wrap: wrap; gap: 4px; }
@@ -314,8 +181,6 @@
       .sidebar‑nav .nav‑label { display: none; }
       main.content { padding: 22px 18px 44px; }
       .hero h1 { font-size: 1.55rem; }
-      .btn‑row { gap: 6px; }
-      .btn { padding: 6px 11px; font-size: 0.78rem; }
     }
   </style>
 </head>
@@ -323,7 +188,7 @@
 
 <div class="layout">
 
-  <!-- Slim venstremeny -->
+  <!-- Venstremeny med de fire knappene/lenkene -->
   <aside class="sidebar">
     <div class="sidebar‑brand">
       <span class="dot"></span>
@@ -331,20 +196,20 @@
     </div>
     <nav class="sidebar‑nav" aria-label="Overview">
       <span class="nav‑label">Materials</span>
-      <a href="MFB/pdf/CompSynBio_Syllabus_v1.pdf" target="_blank">
-        <span>Syllabus</span>
+      <a class="f‑syllabus" href="MFB/pdf/CompSynBio_Syllabus_v1.pdf" target="_blank">
+        <span class="label-wrap"><span class="dot"></span>Syllabus</span>
         <span class="arrow">↗</span>
       </a>
-      <a href="MFB/pdf/MFB.pdf" target="_blank">
-        <span>Mathematics</span>
+      <a class="f‑math" href="MFB/pdf/MFB.pdf" target="_blank">
+        <span class="label-wrap"><span class="dot"></span>Mathematics</span>
         <span class="arrow">↗</span>
       </a>
-      <a href="pdf/MFB-Summary.pdf" target="_blank">
-        <span>Summary</span>
+      <a class="f‑summary" href="pdf/MFB-Summary.pdf" target="_blank">
+        <span class="label-wrap"><span class="dot"></span>Summary</span>
         <span class="arrow">↗</span>
       </a>
-      <a href="MFB/RL/index.html" target="_blank">
-        <span>Relative links</span>
+      <a class="f‑relative" href="MFB/RL/index.html" target="_blank">
+        <span class="label-wrap"><span class="dot"></span>Relative links</span>
         <span class="arrow">↗</span>
       </a>
     </nav>
@@ -366,23 +231,6 @@
       </p>
     </div>
 
-    <!-- Kompakt knapperad -->
-    <div class="btn‑row">
-      <a class="btn btn‑syllabus" href="MFB/pdf/CompSynBio_Syllabus_v1.pdf" target="_blank">
-        <span class="dot"></span> Syllabus
-      </a>
-      <a class="btn btn‑math" href="MFB/pdf/MFB.pdf" target="_blank">
-        <span class="dot"></span> Mathematics for Bioinformatics
-      </a>
-      <a class="btn btn‑summary" href="pdf/MFB-Summary.pdf" target="_blank">
-        <span class="dot"></span> Summary
-      </a>
-      <a class="btn btn‑relative" href="MFB/RL/index.html" target="_blank">
-        <span class="dot"></span> Relative links
-      </a>
-    </div>
-
-    <!-- Course description -->
     <div class="desc‑card">
       <p>
         <strong>What the course is about:</strong> This course combines ODE‑based modelling
@@ -404,29 +252,9 @@
       </p>
     </div>
 
-    <!-- Quick document links -->
-    <h2>Course materials</h2>
-    <a class="doc‑link" href="MFB/pdf/CompSynBio_Syllabus_v1.pdf" target="_blank">
-      <span>Syllabus (PDF) <span class="meta">— full 16‑week plan</span></span>
-      <span class="arrow">↗</span>
-    </a>
-    <a class="doc‑link" href="MFB/pdf/MFB.pdf" target="_blank">
-      <span>Mathematics for Bioinformatics (PDF) <span class="meta">— foundations</span></span>
-      <span class="arrow">↗</span>
-    </a>
-    <a class="doc‑link" href="pdf/MFB-Summary.pdf" target="_blank">
-      <span>Summary (PDF) <span class="meta">— revision notes</span></span>
-      <span class="arrow">↗</span>
-    </a>
-    <a class="doc‑link" href="MFB/RL/index.html" target="_blank">
-      <span>Relative links <span class="meta">— resource hub</span></span>
-      <span class="arrow">↗</span>
-    </a>
-
-    <!-- Tip -->
     <div class="tip‑box">
-      <strong>Tip:</strong> All PDF links open in a new tab. The “Relative links” button
-      opens a related resource hub using a relative path.
+      <strong>Tip:</strong> Use the menu on the left to open the syllabus, mathematics notes,
+      summary, or related resources. All PDF links open in a new tab.
     </div>
 
     <footer>
