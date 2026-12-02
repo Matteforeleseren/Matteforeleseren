@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -107,11 +108,11 @@
       margin-bottom: 0;
     }
 
-    /* ===== LEFT‑SIDE OVERVIEW NAV (like attachment 2) ===== */
+    /* ===== LEFT‑SIDE OVERVIEW NAV ===== */
     .oversikt {
       padding: 1.5rem 1.75rem;
       background: #ffffff;
-      border: 1px solid var(--border, var(--bio‑stone));
+      border: 1px solid var(--bio‑stone);
       border-radius: var(--radius‑card);
       box-shadow: var(--shadow‑soft);
       margin-bottom: 2.5rem;
@@ -128,7 +129,7 @@
 
     .oversikt‑liste {
       display: flex;
-      flex-direction: column;          /* venstrestilt vertikal liste */
+      flex-direction: column;
       gap: 0.55rem;
       list-style: none;
       padding: 0;
@@ -148,7 +149,7 @@
       padding-bottom: 2px;
       transition: opacity 0.2s;
       display: inline-block;
-      width: 100%;                     /* fyller hele bredden → venstrejustert */
+      width: 100%;
       line-height: 1.5;
     }
 
@@ -156,7 +157,7 @@
       opacity: 0.7;
     }
 
-    /* fargeklasser for oversiktslisten (gjenbruker paletten) */
+    /* fargeklasser for oversiktslisten */
     .f‑syllabus  { color: var(--f‑syllabus); }
     .f‑math      { color: var(--f‑math); }
     .f‑summary   { color: var(--f‑summary); }
@@ -262,18 +263,6 @@
       margin-top: 0.35rem;
     }
 
-    .button‑card .file‑hint {
-      font-family: "SF Mono", "Fira Code", monospace;
-      font-size: 0.75rem;
-      color: #5f7a72;
-      background: #f1f7f3;
-      padding: 0.25rem 0.5rem;
-      border-radius: 6px;
-      display: inline-block;
-      margin-top: 0.7rem;
-      letter-spacing: 0.01em;
-    }
-
     /* tip box */
     .tip‑box {
       background: #f0f8f4;
@@ -345,14 +334,14 @@
       </p>
     </div>
 
-    <!-- ===== LEFT‑SIDE OVERVIEW (like attachment 2) ===== -->
+    <!-- ===== LEFT‑SIDE OVERVIEW ===== -->
     <nav class="oversikt" aria-label="Overview">
       <div class="oversikt‑tittel">Overview</div>
       <ul class="oversikt‑liste">
         <li><a href="MFB/pdf/CompSynBio_Syllabus_v1.pdf" target="_blank" class="f‑syllabus">Syllabus</a></li>
         <li><a href="MFB/pdf/MFB.pdf" target="_blank" class="f‑math">Mathematics for Bioinformatics</a></li>
         <li><a href="pdf/MFB-Summary.pdf" target="_blank" class="f‑summary">Summary</a></li>
-        <li><a href="RL/index.html" target="_blank" class="f‑relative">Relative links</a></li>
+        <li><a href="MFB/RL/index.html" target="_blank" class="f‑relative">Relative links</a></li>
       </ul>
     </nav>
 
@@ -393,7 +382,6 @@
           Complete 16‑week course plan: schedule, intended learning outcomes,
           portfolio projects, assessment weights, and tool stack.
         </div>
-        <span class="file‑hint">MFB/pdf/CompSynBio_Syllabus_v1.pdf</span>
       </a>
 
       <!-- 2. Mathematics for Bioinformatics -->
@@ -405,7 +393,6 @@
           Mathematical foundations and methods that support the computational
           techniques used throughout the course.
         </div>
-        <span class="file‑hint">MFB/pdf/MFB.pdf</span>
       </a>
 
       <!-- 3. Summary -->
@@ -417,11 +404,10 @@
           A concise revision summary covering the key concepts, formulas, and
           practical takeaways from the course.
         </div>
-        <span class="file‑hint">pdf/MFB-Summary.pdf</span>
       </a>
 
-      <!-- 4. Relative links → RL/index.html -->
-      <a href="RL/index.html" target="_blank" class="button‑card btn‑relative">
+      <!-- 4. Relative links → MFB/RL/index.html -->
+      <a href="MFB/RL/index.html" target="_blank" class="button‑card btn‑relative">
         <div class="btn‑label">
           <span>🔗</span> Relative links
         </div>
@@ -429,7 +415,6 @@
           Navigate to related course materials and the broader resource
           hub using relative paths.
         </div>
-        <span class="file‑hint">RL/index.html</span>
       </a>
 
     </div>
@@ -437,7 +422,7 @@
     <!-- subtle tip -->
     <div class="tip‑box">
       <strong>Tip:</strong> All PDF links open in a new tab. The “Relative links” button
-      opens <code>RL/index.html</code> — adjust the path if your folder structure differs.
+      opens a related resource hub using a relative path.
     </div>
 
     <footer>
