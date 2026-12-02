@@ -107,6 +107,61 @@
       margin-bottom: 0;
     }
 
+    /* ===== LEFT‑SIDE OVERVIEW NAV (like attachment 2) ===== */
+    .oversikt {
+      padding: 1.5rem 1.75rem;
+      background: #ffffff;
+      border: 1px solid var(--border, var(--bio‑stone));
+      border-radius: var(--radius‑card);
+      box-shadow: var(--shadow‑soft);
+      margin-bottom: 2.5rem;
+    }
+
+    .oversikt‑tittel {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--bio‑muted);
+      margin-bottom: 1rem;
+    }
+
+    .oversikt‑liste {
+      display: flex;
+      flex-direction: column;          /* venstrestilt vertikal liste */
+      gap: 0.55rem;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .oversikt‑liste li {
+      width: 100%;
+    }
+
+    .oversikt‑liste a {
+      font-family: Georgia, serif;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-bottom: 1px dotted currentColor;
+      padding-bottom: 2px;
+      transition: opacity 0.2s;
+      display: inline-block;
+      width: 100%;                     /* fyller hele bredden → venstrejustert */
+      line-height: 1.5;
+    }
+
+    .oversikt‑liste a:hover {
+      opacity: 0.7;
+    }
+
+    /* fargeklasser for oversiktslisten (gjenbruker paletten) */
+    .f‑syllabus  { color: var(--f‑syllabus); }
+    .f‑math      { color: var(--f‑math); }
+    .f‑summary   { color: var(--f‑summary); }
+    .f‑relative  { color: var(--f‑relative); }
+
     /* description card — subject info */
     .desc‑card {
       background: #ffffff;
@@ -268,6 +323,9 @@
       .button‑card {
         padding: 1.3rem 1.2rem;
       }
+      .oversikt {
+        padding: 1.2rem 1.3rem;
+      }
     }
   </style>
 </head>
@@ -286,6 +344,17 @@
         biological systems.
       </p>
     </div>
+
+    <!-- ===== LEFT‑SIDE OVERVIEW (like attachment 2) ===== -->
+    <nav class="oversikt" aria-label="Overview">
+      <div class="oversikt‑tittel">Overview</div>
+      <ul class="oversikt‑liste">
+        <li><a href="MFB/pdf/CompSynBio_Syllabus_v1.pdf" target="_blank" class="f‑syllabus">Syllabus</a></li>
+        <li><a href="MFB/pdf/MFB.pdf" target="_blank" class="f‑math">Mathematics for Bioinformatics</a></li>
+        <li><a href="pdf/MFB-Summary.pdf" target="_blank" class="f‑summary">Summary</a></li>
+        <li><a href="RL/index.html" target="_blank" class="f‑relative">Relative links</a></li>
+      </ul>
+    </nav>
 
     <!-- Subject description card — English, based on the PDF syllabus -->
     <div class="desc‑card">
