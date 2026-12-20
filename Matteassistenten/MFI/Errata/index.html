@@ -15,6 +15,9 @@
     --bg: #fafaf7;
     --border: #e8e8e3;
     --kort-bg: #ffffff;
+    --rosa-bg: #fde8ef;
+    --rosa-tekst: #9d174d;
+    --rosa-border: #f9c6d6;
   }
 
   html { scroll-behavior: smooth; }
@@ -45,6 +48,15 @@
 
   .hero { margin-bottom: 48px; }
 
+  .hero .eyebrow-rad {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
   .hero .eyebrow {
     display: inline-block;
     font-size: 0.75rem;
@@ -55,7 +67,35 @@
     background: #e8f5e4;
     padding: 6px 14px;
     border-radius: 999px;
-    margin-bottom: 20px;
+  }
+
+  .errata-knapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 16px;
+    background: var(--rosa-bg);
+    color: var(--rosa-tekst);
+    border: 1px solid var(--rosa-border);
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: transform 0.18s, box-shadow 0.22s, background 0.2s;
+  }
+  .errata-knapp:hover {
+    transform: translateY(-2px);
+    background: #fbd5e2;
+    box-shadow: 0 8px 20px rgba(157, 23, 77, 0.12);
+  }
+  .errata-knapp .prikk {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #e8799f;
+    display: inline-block;
   }
 
   .hero h1 {
@@ -106,6 +146,13 @@
     color: #2c4a2c;
   }
   .info-boks strong { color: var(--mørkegrønn); }
+  .info-boks a {
+    color: var(--mørkegrønn);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px dotted var(--lysegrønn);
+  }
+  .info-boks a:hover { border-bottom-style: solid; }
 
   /* Tabellstil */
   .tabell-wrapper {
@@ -184,6 +231,7 @@
 
   @media (max-width: 720px) {
     .hero h1 { font-size: 1.7rem; }
+    .hero .eyebrow-rad { flex-direction: column; align-items: flex-start; }
     th, td { padding: 10px 12px; font-size: 0.85rem; }
   }
 </style>
@@ -194,7 +242,13 @@
     <a href="../" class="tilbake">← Tilbake til Matteassistenten</a>
 
     <div class="hero">
-      <span class="eyebrow">Errata · Rettelser</span>
+      <div class="eyebrow-rad">
+        <span class="eyebrow">Bokprosjekt · Notater · Programmeringshefter</span>
+        <a href="https://matteforeleseren.github.io/Matteforeleseren/Matteassistenten/MFI/Errata/"
+           class="errata-knapp">
+          <span class="prikk"></span> Errata
+        </a>
+      </div>
       <h1>Errata – Matematikk for ingeniører</h1>
       <p>
         Her samler jeg feil og rettelser som er funnet i læreboken
@@ -208,7 +262,11 @@
 
     <div class="info-boks">
       <strong>Tips:</strong> Rettelsene er sortert etter sidetall (for læreboken)
-      og oppgavenummer (for fasit). Sjekk alltid mot din utgave av boken.
+      og oppgavenummer (for fasit). Sjekk alltid mot din utgave av boken.<br>
+      <strong>E-post:</strong> Feil i hovedteksten sendes til
+      <a href="mailto:arne.tlf@gmail.com">arne.tlf@gmail.com</a>. Feil i oppgaver,
+      innledninger og viktig stoff sendes til
+      <a href="mailto:ahas@hvl.no">ahas@hvl.no</a>.
     </div>
 
     <!-- Feil i læreboken -->
