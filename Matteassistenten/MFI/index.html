@@ -33,19 +33,11 @@
 
   .container { max-width: 1080px; margin: 0 auto; }
 
-  .topp-rad {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-    margin-bottom: 32px;
-  }
-
   .tilbake {
     display: inline-flex;
     align-items: center;
     gap: 6px;
+    margin-bottom: 32px;
     color: var(--mørkegrønn);
     text-decoration: none;
     font-weight: 500;
@@ -54,19 +46,43 @@
   }
   .tilbake:hover { gap: 10px; }
 
+  .hero { margin-bottom: 48px; }
+
+  .hero .eyebrow-rad {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+
+  .hero .eyebrow {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mørkegrønn);
+    background: #e8f5e4;
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+
   .errata-knapp {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 9px 18px;
+    padding: 7px 16px;
     background: var(--rosa-bg);
     color: var(--rosa-tekst);
     border: 1px solid var(--rosa-border);
     border-radius: 999px;
     text-decoration: none;
     font-weight: 600;
-    font-size: 0.85rem;
-    letter-spacing: 0.02em;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
     transition: transform 0.18s, box-shadow 0.22s, background 0.2s;
   }
   .errata-knapp:hover {
@@ -80,21 +96,6 @@
     border-radius: 50%;
     background: #e8799f;
     display: inline-block;
-  }
-
-  .hero { margin-bottom: 48px; }
-
-  .hero .eyebrow {
-    display: inline-block;
-    font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--mørkegrønn);
-    background: #e8f5e4;
-    padding: 6px 14px;
-    border-radius: 999px;
-    margin-bottom: 20px;
   }
 
   .hero h1 {
@@ -318,6 +319,7 @@
 
   @media (max-width: 720px) {
     .hero h1 { font-size: 1.7rem; }
+    .hero .eyebrow-rad { flex-direction: column; align-items: flex-start; }
     .ressurs-grid,
     .ressurs-grid.tre-kolonner { grid-template-columns: 1fr; }
     .ressurs { padding: 18px; }
@@ -329,19 +331,19 @@
 <body>
   <div class="container">
 
-    <div class="topp-rad">
-      <a href="../" class="tilbake">← Tilbake til Matteassistenten</a>
-      <a href="https://matteforeleseren.github.io/Matteforeleseren/Matteassistenten/MFI/Errata/"
-         class="errata-knapp">
-        <span class="prikk"></span> Errata
-      </a>
-    </div>
+    <a href="../" class="tilbake">← Tilbake til Matteassistenten</a>
 
     <div class="hero">
-      <span class="eyebrow">Bokprosjekt · Notater · Programmering</span>
+      <div class="eyebrow-rad">
+        <span class="eyebrow">Bokprosjekt · Notater · Programmering</span>
+        <a href="https://matteforeleseren.github.io/Matteforeleseren/Matteassistenten/MFI/Errata/"
+           class="errata-knapp">
+          <span class="prikk"></span> Errata
+        </a>
+      </div>
       <h1>Matematikk for ingeniører</h1>
       <p>
-       Her finner du ekstra notater og programmeringshefter som utfyller læreboken. Materialet er ment å støtte undervisningen og gi studentene et godt grunnlag for linjefagene i ingeniørutdanningen og videre studier.
+        Her finner du ekstra notater og programmeringshefter som utfyller læreboken. Materialet er ment å støtte undervisningen og gi studentene et godt grunnlag for linjefagene i ingeniørutdanningen og videre studier.
       </p>
       <p>
         Læreboken inneholder 16 kapitler med innledning, teori, eksempler, oppsummering av viktige stoff, oppgaver, refleksjonsspørsmål, blandede oppgver og og programmeringsoppgaver – med
