@@ -1,1 +1,558 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vedlegg – Om Matteforeleseren</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
 
+  :root {
+    --lysegrønn: #6BBF59;
+    --mørkegrønn: #1E5F2E;
+    --tekst: #1a1a1a;
+    --muted: #6b7280;
+    --bg: #fafaf7;
+    --border: #e8e8e3;
+
+    --f-attest:     #B71C1C;
+    --f-acoustics:  #0E7490;
+    --f-ki:         #6B2FA0;
+    --f-laerebok:   #1F4E79;
+    --f-poster:     #B8860B;
+    --f-kurs:       #16A34A;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--tekst);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    padding: 32px 20px 64px;
+  }
+
+  .container { max-width: 900px; margin: 0 auto; }
+
+  .topp {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+
+  .tilbake {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--mørkegrønn);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: gap 0.2s;
+  }
+  .tilbake:hover { gap: 10px; }
+
+  .hefte-knapp {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: var(--mørkegrønn);
+    color: #ffffff;
+    border: 1px solid var(--mørkegrønn);
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s, box-shadow 0.2s;
+  }
+  .hefte-knapp:hover {
+    background: #17491f;
+    box-shadow: 0 2px 8px rgba(30, 95, 46, 0.25);
+  }
+
+  .hero { margin-bottom: 40px; }
+
+  .hero .eyebrow {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mørkegrønn);
+    background: #e8f5e4;
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-family: Georgia, serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 16px;
+    color: #0f172a;
+  }
+
+  .hero p {
+    font-size: 1.05rem;
+    color: #4b5563;
+    max-width: 680px;
+  }
+
+  .fullside-lenke {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+    padding: 10px 18px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--mørkegrønn);
+    text-decoration: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    word-break: break-all;
+  }
+  .fullside-lenke:hover {
+    border-color: var(--lysegrønn);
+    box-shadow: 0 2px 8px rgba(107, 191, 89, 0.12);
+  }
+
+  .oversikt {
+    padding: 24px 28px;
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 48px;
+  }
+
+  .oversikt-tittel {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  .oversikt-liste {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 28px;
+    list-style: none;
+  }
+
+  .oversikt-liste a {
+    font-family: Georgia, serif;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px dotted currentColor;
+    padding-bottom: 2px;
+    transition: opacity 0.2s;
+  }
+  .oversikt-liste a:hover { opacity: 0.7; }
+
+  section { margin-bottom: 48px; }
+
+  .seksjon-header {
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .seksjon-header h2 {
+    font-family: Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: #0f172a;
+    margin-bottom: 4px;
+  }
+
+  .seksjon-header p {
+    font-size: 0.95rem;
+    color: var(--muted);
+  }
+
+  .lenke-liste { list-style: none; }
+
+  .lenke-liste li {
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0ec;
+    font-size: 0.95rem;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .lenke-liste li:last-child { border-bottom: none; }
+
+  .lenke-liste .nr {
+    font-family: Georgia, serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--muted);
+    flex-shrink: 0;
+    min-width: 44px;
+    padding-top: 2px;
+  }
+
+  .lenke-liste .innhold {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .lenke-liste a {
+    font-family: Georgia, serif;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px dotted currentColor;
+    padding-bottom: 2px;
+    transition: opacity 0.2s;
+  }
+  .lenke-liste a:hover { opacity: 0.7; }
+
+  .lenke-liste .beskrivelse {
+    color: var(--muted);
+    font-size: 0.88rem;
+    margin-top: 3px;
+  }
+
+  .f-attest      { color: var(--f-attest); }
+  .f-acoustics   { color: var(--f-acoustics); }
+  .f-ki          { color: var(--f-ki); }
+  .f-laerebok    { color: var(--f-laerebok); }
+  .f-poster      { color: var(--f-poster); }
+  .f-kurs        { color: var(--f-kurs); }
+
+  .info-boks {
+    padding: 20px 24px;
+    background: #f0f9ec;
+    border-left: 4px solid var(--lysegrønn);
+    border-radius: 10px;
+    margin-bottom: 40px;
+    font-size: 0.95rem;
+    color: #2c4a2c;
+  }
+  .info-boks strong { color: var(--mørkegrønn); }
+
+  .notat {
+    padding: 20px 24px;
+    background: #fdf8e8;
+    border-left: 4px solid var(--f-poster);
+    border-radius: 10px;
+    margin-bottom: 40px;
+    font-size: 0.92rem;
+    color: #4a3f1a;
+  }
+  .notat strong { color: #7a5c0a; }
+  .notat ul {
+    list-style: none;
+    margin: 12px 0 12px 4px;
+  }
+  .notat ul li {
+    padding-left: 18px;
+    position: relative;
+    margin-bottom: 4px;
+  }
+  .notat ul li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--f-poster);
+    font-weight: 700;
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 24px;
+    text-align: center;
+  }
+  footer p { color: var(--muted); font-size: 0.85rem; }
+  footer a {
+    color: var(--mørkegrønn);
+    text-decoration: none;
+    font-weight: 500;
+  }
+  footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 720px) {
+    .hero h1 { font-size: 1.7rem; }
+    .oversikt-liste { gap: 8px 18px; }
+    .oversikt-liste a { font-size: 0.92rem; }
+    .lenke-liste a { font-size: 0.95rem; }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+
+    <div class="topp">
+      <a href="../../" class="tilbake">← Tilbake til Matteforeleseren</a>
+      <a href="https://matteforeleseren.github.io/Matteforeleseren/SoknadMerittert/Vedlegg/pdf/Vedlegg-PedMappe-AmirHashemi.pdf"
+         class="hefte-knapp" target="_blank" rel="noopener">
+        📘 Vedlegg-hefte
+      </a>
+    </div>
+
+    <div class="hero">
+      <span class="eyebrow">Vedlegg · Attester · Publikasjoner</span>
+      <h1>Vedlegg – fullstendig oversikt</h1>
+      <p>
+        Samling av attester og anbefalinger, forskningsarbeid, rapporter,
+        lærebøker, postere, kurs og anerkjennelser – alle som nedlastbare PDF-er.
+        Vedleggene er organisert i elleve grupper. Der en gruppe bygger på flere
+        tidligere dokumenter, er kildene lenket direkte i beskrivelsen.
+        Lenkene peker til de publiserte PDF-ene, som har egne filnavn, og som
+        dokumenterer de enkelte delene.
+      </p>
+      <a href="https://matteforeleseren.github.io/Matteforeleseren/SoknadMerittert/Vedlegg/"
+         class="fullside-lenke" target="_blank" rel="noopener">
+        🔗 matteforeleseren.github.io/Matteforeleseren/SoknadMerittert/Vedlegg/
+      </a>
+    </div>
+
+    <!-- Oversikt øverst med farger -->
+    <nav class="oversikt" aria-label="Oversikt">
+      <div class="oversikt-tittel">Oversikt</div>
+      <ul class="oversikt-liste">
+        <li><a href="#attester" class="f-attest">Attester og anbefalinger</a></li>
+        <li><a href="#ki" class="f-ki">KI som læringspartner</a></li>
+        <li><a href="#laereboker" class="f-laerebok">Lærebøker</a></li>
+        <li><a href="#forskningsfelt" class="f-poster">Eksempler på læringsdesign</a></li>
+        <li><a href="#kurs" class="f-kurs">Veiledning og kompetanse</a></li>
+      </ul>
+    </nav>
+
+    <div class="info-boks">
+      <strong>Tips:</strong> Alle vedlegg åpnes som PDF i en ny fane. Du kan laste
+      dem ned eller skrive dem ut etter behov. Alle vedleggene finnes også samlet i
+      <a href="https://matteforeleseren.github.io/Matteforeleseren/SoknadMerittert/Vedlegg/pdf/Vedlegg-PedMappe-AmirHashemi.pdf" target="_blank" rel="noopener"><strong>Vedlegg-heftet</strong></a>.
+    </div>
+
+    <!-- Attester og anbefalinger -->
+    <section id="attester">
+      <div class="seksjon-header">
+        <h2 class="f-attest">📜 Attester og anbefalinger</h2>
+        <p>Attester og anbefalinger fra institusjoner, kolleger og samarbeidspartnere.</p>
+      </div>
+
+      <ul class="lenke-liste">
+        <li>
+          <span class="nr">1)</span>
+          <div class="innhold">
+            <a href="https://matteforeleseren.github.io/Matteforeleseren/SoknadMerittert/Vedlegg/pdf/V1.pdf" target="_blank" class="f-attest">
+              Anbefalingsbrev fra leder (obligatorisk)
+            </a>
+            <div class="beskrivelse">
+              Nytt brev fra nåværende leder, skrevet etter HVLs mal for denne utlysningen.
+              Kriterium 1–3.
+            </div>
+          </div>
+        </li>
+        <li>
+          <span class="nr">2)</span>
+          <div class="innhold">
+            <a href="https://matteforeleseren.github.io/Matteforeleseren/SoknadMerittert/Vedlegg/pdf/V2.pdf" target="_blank" class="f-attest">
+              Tidligere lederuttalelser, anbefalinger og nominasjon
+            </a>
+            <div class="beskrivelse">
+              Lederuttalelse (2018), anbefaling fra SIM Subsea og nominasjon til
+              utdanningskvalitetsprisen fra IMM. Kilde: V2 lederuttalelser.
+              Kriterium 1.3, 1.4, 3.1, 3.2.
+            </div>
+          </div>
+        </li>
+        <li>
+          <span class="nr">3)</span>
+          <div class="innhold">
+            <a href="https://matteforeleseren.github.io/Matteforeleseren/SoknadMerittert/Vedlegg/pdf/V3.pdf" target="_blank" class="f-attest">
+              MAT101: utviklingsarbeid ved UiB
+            </a>
+            <div class="beskrivelse">
+              Attester fra Matematisk institutt om emneansvar, undervisningsopplegg og
+              videre bruk, og utdrag fra forkursmateriell. Kilder: V1 attest,
+              V3 attest og kompendium. Kriterium 1.1, 1.2, 2.1, 3.1.
+            </div>
+          </div>
+        </li>
+        <li>
+          <span class="nr">4)</span>
+          <div class="innhold">
+            <a href="https://matteforeleseren.github.io/Matteforeleseren/SoknadMerittert/Vedlegg/pdf/V4.pdf" target="_blank" class="f-attest">
+              Samarbeid med NTNU og Universitetet i Innlandet
+            </a>
+            <div class="beskrivelse">
+              Attest om forskningssamarbeid, gjesteforelesning, programevaluering og
+              sensur; artikkelen fra IEEE EDUCON; rollen som sensor og faglig rådgiver.
+              Kilder: V4 NTNU, V4 INN. Kriterium 2.4, 3.1.
+            </div>
+          </div>
+        </li>
+        <li>
+          <span class="nr">5)</span>
+          <div class="innhold">
+            <a href="https://matteforeleseren.github.io/Matteforeleseren/SoknadMerittert/Vedlegg/pdf/V5.pdf" target="_blank" class="f-attest">
+              Studenter, mentorer og førsteårsstudenter
+            </a>
+            <div class="beskrivelse">
+              Tilbakemeldinger om ENT3R og seminarledelse, og arbeider om å snakke
+              matematikk, problembasert læring, lektorstudenter og postere.
+              Kilder: V5 ENT3R, V5 førsteårsstudenter. Kriterium 1.1, 1.4, 2.4.
+            </div>
+          </div>
+        </li>
+        <li>
+          <span class="nr">6)</span>
+          <div class="innhold">
+            <a href="https://matteforeleseren.github.io/Matteforeleseren/SoknadMerittert/Vedlegg/pdf/V6.pdf" target="_blank" class="f-attest">
+              Internasjonalt utdanningssamarbeid
+            </a>
+            <div class="beskrivelse">
+              Dokumentasjon fra Universitat Politècnica de València og BIHE.
+              Kilder: V6 UPV, V6b BIHE. Kriterium 3.1, 3.2.
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- KI som læringspartner -->
+    <section id="ki">
+      <div class="seksjon-header">
+        <h2 class="f-ki">🤖 KI som læringspartner</h2>
+        <p>Tre utviklingsløp for kunstig intelligens i undervisning.</p>
+      </div>
+
+      <ul class="lenke-liste">
+        <li>
+          <span class="nr">7)</span>
+          <div class="innhold">
+            <a href="https://matteforeleseren.github.io/Matteforeleseren/SoknadMerittert/Vedlegg/pdf/V7.pdf" target="_blank" class="f-ki">
+              KI som læringspartner: tre utviklingsløp
+            </a>
+            <div class="beskrivelse">
+              Prosjekttildeling (HVL/NTNU Ålesund), læringsmappe for medikamentregning
+              og opplegg for lærerstudenter. Utprøving er planlagt. Kilder: V7
+              matematikk, medikamentregning og modellering for lærerstudenter, V7.
+              Kriterium 2.1, 2.3, 3.1, 3.3.
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Lærebøker -->
+    <section id="laereboker">
+      <div class="seksjon-header">
+        <h2 class="f-laerebok">📚 Lærebøker og læremidler</h2>
+        <p>Lærebøker og støttemateriell.</p>
+      </div>
+
+      <ul class="lenke-liste">
+        <li>
+          <span class="nr">8)</span>
+          <div class="innhold">
+            <a href="https://matteforeleseren.github.io/Matteforeleseren/SoknadMerittert/Vedlegg/pdf/V8.pdf" target="_blank" class="f-laerebok">
+              Lærebøker og læremidler
+            </a>
+            <div class="beskrivelse">
+              Utdrag fra støtteboken og fra <em>Matematikk 1, 2 og 3 for ingeniører</em>
+              (planlagt januar 2027), medforfatteruttalelse og tilbakemeldinger fra
+              forelesere. Kilder: V12 støttebok, V13 læreverk. Kriterium 1.2, 2.3, 2.4.
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Eksempler på læringsdesign -->
+    <section id="forskningsfelt">
+      <div class="seksjon-header">
+        <h2 class="f-poster">🎓 Eksempler på læringsdesign</h2>
+        <p>Didaktiske eksempler med læringsmål og evaluering.</p>
+      </div>
+
+      <ul class="lenke-liste">
+        <li>
+          <span class="nr">9)</span>
+          <div class="innhold">
+            <a href="https://matteforeleseren.github.io/Matteforeleseren/SoknadMerittert/Vedlegg/pdf/V9.pdf" target="_blank" class="f-poster">
+              Eksempler på læringsdesign
+            </a>
+            <div class="beskrivelse">
+              Syklisten i bakken, gradientnedstigning med programmering, AlgebraStigen
+              og Medi-Stige, med en kort begrunnelse for hvert eksempel: læringsmål,
+              didaktiske valg og hva som skal evalueres. Kriterium 2.2, 2.3.
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- Veiledning og pedagogisk kompetanse -->
+    <section id="kurs">
+      <div class="seksjon-header">
+        <h2 class="f-kurs">🎓 Veiledning, kollegaveiledning og pedagogisk kompetanse</h2>
+        <p>Kursbevis, FD-moduler og kollegaveiledning.</p>
+      </div>
+
+      <ul class="lenke-liste">
+        <li>
+          <span class="nr">10)</span>
+          <div class="innhold">
+            <a href="https://matteforeleseren.github.io/Matteforeleseren/SoknadMerittert/Vedlegg/pdf/V10.pdf" target="_blank" class="f-kurs">
+              Veiledning, kollegaveiledning og pedagogisk kompetanse
+            </a>
+            <div class="beskrivelse">
+              Kursbevis og FD-moduler, og brev fra FHS-kollega om samarbeid og
+              kollegaveiledning. Kilde: V10 kompetanse og kollegaveiledning.
+              Kriterium 2.2, 3.2.
+            </div>
+          </div>
+        </li>
+        <li>
+          <span class="nr">11)</span>
+          <div class="innhold">
+            <a href="https://matteforeleseren.github.io/Matteforeleseren/SoknadMerittert/Vedlegg/pdf/V11.pdf" target="_blank" class="f-kurs">
+              Priser, anerkjennelser og formidling
+            </a>
+            <div class="beskrivelse">
+              Foreleserpriser, læringsmiljøpris, nominasjon. Kilder: V11.
+              Kriterium 1.3, 2.4.
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <div class="notat">
+      <strong>Om nummereringen:</strong> Vedleggene er organisert i elleve grupper,
+      merket V1–V11. Der en gruppe bygger på flere tidligere dokumenter, er kildene
+      lenket direkte i beskrivelsen. Lenkene peker til de publiserte PDF-ene, som har
+      egne filnavn, og som dokumenterer de enkelte delene.
+      <ul>
+        <li><strong>V6</strong> bygger på dokumentasjon fra både UPV og BIHE (V6b).</li>
+        <li><strong>V7</strong> samler tre utviklingsløp: matematikk, medikamentregning og modellering for lærerstudenter.</li>
+      </ul>
+      Lenkene kan åpnes ved å klikke på lenketeksten.
+    </div>
+
+    <footer>
+      <p>© Matteforeleseren · <a href="https://github.com/Matteforeleseren/Matteforeleseren">GitHub</a></p>
+    </footer>
+
+  </div>
+</body>
+</html>
